@@ -1,30 +1,19 @@
-function asyncGenerate(operation, min, max, delay) {
-    return new Promise(resolve => {
-        setTimeout(() => {
-            const random = Math.floor(Math.random() * (max - min + 1)) + min;
-            resolve(`${operation}: ${random}`);
-        }, delay);
+const gallery = document.querySelector(".gallery");
+
+fetch('https://picsum.photos/v2/list')
+    .then(response => response.json())
+    .then(data => {
+        data.forEach(image => {
+            gallery.innerHTML += `
+                <div class="card">
+                    <img src="${image.download_url}" alt="${image.id}  height="250" width="300"">
+                    <div class='info'>
+                        <p>${image.author}</p>
+                         <a href="${image.download_url}" target="blank">
+                            Завантажити
+                        </a>
+                    </div>
+                </div>
+            `
+        })
     });
-}
-
-async function go() {
-    const arr = [];
-
-    arr.push(await asyncGenerate(1, 1, 5, 3000));
-    arr.push(await asyncGenerate(2, 6, 10, 2000));
-    arr.push(await asyncGenerate(3, 11, 15, 1000));
-
-    const ol = document.createElement("ol");
-
-    arr.forEach(item => {
-        const li = document.createElement("li");
-        li.textContent = item;
-        ol.appendChild(li);
-    });
-
-    setTimeout(() => {
-        document.body.appendChild(ol);
-    }, 2000);
-}
-
-go();
