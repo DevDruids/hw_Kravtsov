@@ -6,8 +6,8 @@ const options = {
   }
 };
 
-function goToMovie(movieId) {
-  window.location.href = `movie.html?id=${movieId}`;
+function goToMovie() {
+  window.location.href = `movie.html`;
 }
 
 const movieWrapper = document.querySelector('.movie-wrapper');
@@ -62,7 +62,7 @@ function loadMovies(page) {
         movieCard.innerHTML = `
           <div 
             class="movie-poster" 
-            onclick="goToMovie(${movie.id})"
+            onclick="goToMovie()"
           >
             <img 
               src="https://image.tmdb.org/t/p/w500${movie.poster_path}" 
@@ -149,7 +149,7 @@ function loadMoviesMore(page) {
         movieCard.innerHTML = `
           <div 
             class="movie-poster" 
-            onclick="goToMovie(${movie.id})"
+            onclick="goToMovie(})"
           >
             <img 
               src="https://image.tmdb.org/t/p/w500${movie.poster_path}" 
