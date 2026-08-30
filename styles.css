@@ -148,3 +148,162 @@ body {
 .back-btn:hover {
     background-color: #4d4d4d;
 }
+
+.search-movie-form {
+    display: flex;
+    gap: 25px;
+    justify-content: end;
+    align-items: center;
+    margin-top: 2%;
+    margin-right: 4%;
+}
+
+.search-wrapper {
+    position: relative;
+    width: 320px;
+}
+
+
+.search-movie-form input {
+    width: 100%;
+    height: 42px;
+    padding: 0 14px;
+    box-sizing: border-box;
+    background-color: #1c1c1c;
+    color: #fff;
+    border: 1px solid #444;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: 0.2s;
+}
+
+.search-movie-form input:focus {
+    border-color: #fff;
+}
+
+.search-movie-form input::placeholder {
+    color: #888;
+}
+
+.search-btn {
+    height: 42px;
+    padding: 0 20px;
+    background-color: #fff;
+    color: #111;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.movie-details-container {
+    padding-top: 40px;
+    padding-bottom: 60px;
+}
+
+.backBtn {
+    margin-bottom: 40px;
+    padding: 10px 25px;
+    border-radius: 10px;
+    font-size: 16px;
+    transition: 0.2s;
+    cursor: pointer;
+    margin-left: 2%;
+}
+
+.backBtn:hover {
+    transform: scale(1.05);
+}
+
+.movie-details {
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    gap: 50px;
+    align-items: start;
+    padding: 35px;
+    background: #181818;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+}
+
+.movie-details-poster img {
+    width: 100%;
+    display: block;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.movie-details-info {
+    padding-top: 10px;
+}
+
+.movie-title-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.movie-title-row h1 {
+    margin: 0;
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.age-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 55px;
+    height: 32px;
+    padding: 5px 10px;
+    background: #dc3545;
+    color: white;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.movie-original-title {
+    margin-top: 10px;
+    margin-bottom: 25px;
+    color: #888;
+    font-size: 18px;
+}
+
+.movie-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 35px;
+}
+
+.movie-meta span {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 14px;
+    background: #252525;
+    color: #ddd;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.movie-meta .movie-rating {
+    background: #ffc107;
+    color: #111;
+    font-weight: 700;
+}
+
+.movie-description h3 {
+    margin-bottom: 15px;
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.movie-description p {
+    max-width: 800px;
+    color: #ccc;
+    font-size: 17px;
+    line-height: 1.7;
+}
