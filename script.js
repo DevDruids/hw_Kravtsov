@@ -12,12 +12,47 @@ const prevBtn = document.querySelector('#prevBtn');
 const nextBtn = document.querySelector('#nextBtn');
 const pageNumber = document.querySelector('#pageNumber');
 const loadMoreBtn = document.querySelector('.loadMore-btn');
+const searchForm = document.querySelector('.search-movie-form');
+const searchFormTimeout = document.querySelector('.search-movie-form-timeout');
+const searchFormAjax = document.querySelector('.search-movie-form-ajax');
 
 let genresData = [];
 let currentPage = 1;
 let loadMorePage = 1;
 let maxPage = 500;
 let minPage = 1;
+let searchMovieDelay;
+let searchMovieAjaxDelay;
+
+function searchMovie(keyword) {
+  currentPage = 1
+
+  fetch(`https://api.themoviedb.org/3/search/movie?query=${keyword}&include_adult=true&language=en-US&page=${currentPage}`, options)
+    .then(res => res.json())
+    .then(res => {
+      renderMovies(res.results)
+    })
+    .catch(err => console.error(err));
+}
+
+function searchMovieAjax(keyword) {
+  currentPage = 1
+
+  fetch(`https://api.themoviedb.org/3/search/movie?query=${keyword}&include_adult=true&language=en-US&page=${currentPage}`, options)
+    .then(res => res.json())
+    .then(res => {
+      const movies = res.results;
+      console.log(movies);
+      const searchResults = searchFormAjax.querySelector('.search-results');
+      searchResults.innerHTML = '';
+      movies.forEach(movie => {
+        searchResults.insertAdjacentHTML('beforeend', `
+          <div class="movie-item-ajax" onclick="goToMovie(${movie.id})">${movie.title}</div>  
+        `)
+      })
+    })
+    .catch(err => console.error(err));
+}
 
 fetch(
   'https://api.themoviedb.org/3/genre/movie/list?language=uk-UA',
@@ -30,9 +65,6 @@ fetch(
   })
   .catch(err => console.error(err));
 
-
-
-
 function loadMovies(page) {
   movieWrapper.innerHTML = '';
 
@@ -42,46 +74,7 @@ function loadMovies(page) {
   )
     .then(res => res.json())
     .then(data => {
-      data.results.forEach(movie => {
-        const movieCard = document.createElement('div');
-        movieCard.classList.add('movie');
-
-        let movieGenres = '';
-
-        movie.genre_ids.forEach(id => {
-          const genre = genresData.find(
-            genre => genre.id === id
-          );
-
-          if (genre) {
-            movieGenres += `
-              <span class="movie-genre">
-                ${genre.name}
-              </span>
-            `;
-          }
-        });
-
-        movieCard.innerHTML = `
-          <div 
-            class="movie-poster" 
-            onclick="goToMovie(${movie.id})"
-          >
-            <img 
-              src="https://image.tmdb.org/t/p/w500${movie.poster_path}" 
-              alt="${movie.title}"
-            >
-
-            <div class="genres">
-              ${movieGenres}
-            </div>
-          </div>
-
-          <h2>${movie.title}</h2>
-        `;
-
-        movieWrapper.appendChild(movieCard);
-      });
+      renderMovies(data.results);
 
       pageNumber.textContent = currentPage;
 
@@ -97,11 +90,58 @@ function loadMovies(page) {
         nextBtn.classList.remove('hidden');
       }
 
-      if (loadMorePage >= maxPage) {
-        loadMoreBtn.classList.add('hidden');
-      }
+      // if (loadMorePage >= maxPage) {
+      //   loadMoreBtn.classList.add('hidden');
+      // } else {
+      //   loadMoreBtn.classList.remove('hidden');
+      // }
     })
     .catch(err => console.error(err));
+}
+
+function renderMovies(movies) {
+  movieWrapper.innerHTML = '';
+
+  movies.forEach(movie => {
+    const movieCard = document.createElement('div');
+    movieCard.classList.add('movie');
+
+    let movieGenres = '';
+
+    movie.genre_ids.forEach(id => {
+      const genre = genresData.find(
+        genre => genre.id === id
+      );
+
+      if (genre) {
+        movieGenres += `
+          <span class="movie-genre">
+            ${genre.name}
+          </span>
+        `;
+      }
+    });
+
+    movieCard.innerHTML = `
+      <div
+        class="movie-poster"
+        onclick="goToMovie(${movie.id})"
+      >
+        <img
+          src="https://image.tmdb.org/t/p/w500${movie.poster_path}"
+          alt="${movie.title}"
+        >
+
+        <div class="genres">
+          ${movieGenres}
+        </div>
+      </div>
+
+      <h2>${movie.title}</h2>
+    `;
+
+    movieWrapper.appendChild(movieCard);
+  });
 }
 
 prevBtn.addEventListener('click', () => {
@@ -122,6 +162,40 @@ nextBtn.addEventListener('click', () => {
 //   loadMorePage++;
 //   loadMovies(loadMorePage);
 // });
+
+searchForm.addEventListener('submit', event => {
+  event.preventDefault();
+  const form = event.target;
+  const searchInput = form.querySelector('.search-input')
+  searchMovie(searchInput.value);
+})
+
+searchFormTimeout.addEventListener('input', event => {
+  event.preventDefault();
+  console.log(event)
+  const input = event.target;
+  if (input.value.length >= 2) {
+    clearTimeout(searchMovieDelay)
+    searchMovieDelay = setTimeout(() => {
+      searchMovie(input.value)
+    }, 1000);
+  }
+})
+
+searchFormAjax.addEventListener('input', event => {
+  const input = event.target;
+  console.log(event)
+  const searchResults = searchFormAjax.querySelector('.search-results');
+  if (input.value.length >= 2) {
+    clearTimeout(searchMovieAjaxDelay)
+    searchMovieAjaxDelay = setTimeout(() => {
+      searchResults.style.display = 'flex'
+      searchMovieAjax(input.value)
+    }, 1000);
+  } else {
+    searchResults.style.display = 'none'
+  }
+})
 
 function goToMovie(movieId) {
   document.body.innerHTML = '';
