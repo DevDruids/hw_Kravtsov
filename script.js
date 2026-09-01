@@ -27,7 +27,7 @@ let searchMovieAjaxDelay;
 function searchMovie(keyword) {
   currentPage = 1
 
-  fetch(`https://api.themoviedb.org/3/search/movie?query=${keyword}&include_adult=true&language=en-US&page=${currentPage}`, options)
+  fetch(`https://api.themoviedb.org/3/search/movie?query=${keyword}&include_adult=true&language=uk-UA&page=${currentPage}`, options)
     .then(res => res.json())
     .then(res => {
       renderMovies(res.results)
@@ -38,7 +38,7 @@ function searchMovie(keyword) {
 function searchMovieAjax(keyword) {
   currentPage = 1
 
-  fetch(`https://api.themoviedb.org/3/search/movie?query=${keyword}&include_adult=true&language=en-US&page=${currentPage}`, options)
+  fetch(`https://api.themoviedb.org/3/search/movie?query=${keyword}&include_adult=true&language=uk-UA&page=${currentPage}`, options)
     .then(res => res.json())
     .then(res => {
       const movies = res.results;
@@ -167,7 +167,11 @@ searchForm.addEventListener('submit', event => {
   event.preventDefault();
   const form = event.target;
   const searchInput = form.querySelector('.search-input')
-  searchMovie(searchInput.value);
+  if (searchInput.value.length !== 0) {
+    searchMovie(searchInput.value);
+  } else {
+    loadMovies(currentPage)
+  }
 })
 
 searchFormTimeout.addEventListener('input', event => {
@@ -179,6 +183,8 @@ searchFormTimeout.addEventListener('input', event => {
     searchMovieDelay = setTimeout(() => {
       searchMovie(input.value)
     }, 1000);
+  } else {
+    loadMovies(currentPage);
   }
 })
 
@@ -193,7 +199,10 @@ searchFormAjax.addEventListener('input', event => {
       searchMovieAjax(input.value)
     }, 1000);
   } else {
-    searchResults.style.display = 'none'
+    searchResults.innerHTML = '';
+    searchResults.style.display = 'none';
+
+    loadMovies(currentPage)
   }
 })
 
