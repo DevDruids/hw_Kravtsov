@@ -74,6 +74,7 @@ function loadMovies(page) {
   )
     .then(res => res.json())
     .then(data => {
+      console.log(data)
       renderMovies(data.results);
 
       pageNumber.textContent = currentPage;
@@ -122,6 +123,16 @@ function renderMovies(movies) {
       }
     });
 
+    // const emptyStars = 5 - fullStars;
+    // const stars = '★'.repeat(fullStars) + '☆'.repeat(emptyStars);
+
+    const fullStars = Math.round(movie.vote_average / 2);
+    let stars = '';
+
+    for (let i = 1; i <= 5; i++) {
+      stars += i <= fullStars ? '★' : '☆';
+    }
+
     movieCard.innerHTML = `
       <div
         class="movie-poster"
@@ -134,6 +145,9 @@ function renderMovies(movies) {
 
         <div class="genres">
           ${movieGenres}
+        </div>
+        <div class="rating">
+          ${stars}
         </div>
       </div>
 

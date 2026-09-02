@@ -20,7 +20,7 @@ body {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     gap: 25px;
-    align-items: start;
+    align-items: stretch;
 }
 
 .movie {
@@ -31,6 +31,7 @@ body {
     transition: transform 0.3s ease, box-shadow 0.3s ease;
     position: relative;
 }
+
 
 .movie:hover {
     transform: scale(1.03);
@@ -52,9 +53,9 @@ body {
 
 .genres {
     position: absolute;
+    right: 10px;
     top: 10px;
     left: 10px;
-    right: 10px;
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
@@ -68,6 +69,21 @@ body {
     border-radius: 6px;
     font-size: 13px;
     font-weight: bold;
+    text-align: center;
+}
+
+.rating {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    padding: 4px 8px;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.65);
+    color: #fff700;
+    font-size: 24px;
+    line-height: 1;
+    text-shadow: 0 0 3px #000, 0 0 6px #000;
+    z-index: 10;
 }
 
 .movie h2 {
